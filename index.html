@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090812">
+  <meta name="description" content="A magical Christmas and New Year love gift for Jana.">
+  <title>Jana's Christmas ❤️</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Italiana&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="effectsCanvas" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div id="loader" class="loader" role="status" aria-label="Loading">
+    <div class="loader-heart">J<span>♥</span></div>
+    <p>بنجهز مفاجأة جنا… ❤️</p>
+  </div>
+
+  <div id="intro" class="intro" aria-label="Opening gift">
+    <canvas id="introCanvas" aria-hidden="true"></canvas>
+    <button id="skipIntro" class="skip-button" type="button">تخطي المقدمة</button>
+    <div class="intro-stars"></div>
+    <div class="intro-tree" aria-hidden="true">
+      <span class="tree-star">★</span>
+      <span class="tree-crown crown-one"></span><span class="tree-crown crown-two"></span><span class="tree-crown crown-three"></span>
+      <span class="tree-trunk"></span>
+    </div>
+    <main class="intro-card">
+      <p class="eyebrow">Merry Christmas</p>
+      <h1>Merry Christmas &amp; Happy New Year, Jana ❤️</h1>
+      <h2>إلى جنا، أجمل هدية في حياتي</h2>
+      <p class="intro-message">في ليلة الكريسماس، وسط كل النجوم والأنوار، حبيت أعملك عالم صغير مخصوص ليكي. عالم مليان ورد وقلوب وكلام من قلبي، عشان تعرفي قد إيه وجودك في حياتي حاجة جميلة.</p>
+      <p class="intro-message strong">كل سنة وإنتِ في حياتي، وكل سنة وإنتِ أجمل تفاصيل أيامي ❤️</p>
+      <button id="openGift" class="primary-button gift-button" type="button">
+        <span class="gift-icon">🎁</span>
+        <span>افتحي هديتك يا جنا 💌</span>
+      </button>
+    </main>
+  </div>
+
+  <nav id="nav" class="nav" aria-label="Main navigation">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <div id="navLinks" class="nav-links">
+      <a href="#countdown">البداية</a><a href="#letter">الرسالة</a><a href="#bouquet">الورد</a>
+      <a href="#engineering">حلم الهندسة</a><a href="#memories">ذكرياتنا</a><a href="#wishes">الأمنيات</a><a href="#surprise">المفاجأة</a>
+      <a href="#heartGame">Heart Game 🎮</a>
+    </div>
+  </nav>
+
+  <div id="mainExperience" class="main-experience" aria-hidden="true">
+    <header id="countdown" class="hero section">
+      <div class="section-orb"></div>
+      <p class="eyebrow">Jana, this moment is for you</p>
+      <h2>بنعدّ آخر ثواني السنة سوا يا جنا ❤️</h2>
+      <p class="subtitle">ومع كل ثانية بتعدّي، بستنى سنة جديدة تكون مليانة فرح ليكي، وذكريات حلوة لينا، وأحلام بتتحقق قدام عينيكي.</p>
+      <div id="countdownGrid" class="countdown-grid" aria-live="off">
+        <div class="time-card"><strong id="days">000</strong><span>أيام</span></div>
+        <div class="time-card"><strong id="hours">00</strong><span>ساعات</span></div>
+        <div class="time-card"><strong id="minutes">00</strong><span>دقائق</span></div>
+        <div class="time-card seconds"><strong id="seconds">00</strong><span>ثواني</span></div>
+      </div>
+      <p id="countdownMessage" class="rotating-message"></p>
+      <button id="previewCelebration" class="primary-button preview-celebration-button" type="button"><span aria-hidden="true">✨</span> معاينة احتفال السنة الجديدة</button>
+      <div id="celebration" class="celebration" aria-live="polite" hidden>
+        <div class="celebration-heart">Jana <span>♥</span></div>
+        <h3>سنة جديدة سعيدة يا أجمل جنا في الدنيا 🎆❤️</h3>
+        <p>بدأت سنة جديدة، ومعاها أمنيات جديدة ليكي. يا رب تكون سنة نجاح وفرح وراحة بال، وتحققي فيها كل حاجة نفسك فيها، وأفضل دايمًا شايف ضحكتك وهي منوّرة الدنيا.</p>
+        <button id="celebrateButton" class="primary-button" type="button">احتفلي بالسنة الجديدة يا جنا ✨</button>
+      </div>
+    </header>
+
+    <section id="nameReveal" class="name-section section">
+      <canvas id="nameCanvas" class="name-canvas" aria-hidden="true"></canvas>
+      <div class="name-words">
+        <p class="eyebrow">JANA</p>
+        <h2>جنا</h2>
+        <p>اسمك في قلبي ليه مكان مختلف ❤️</p>
+        <p>جنا… اسم صغير، بس جواه عندي حكاية كبيرة من الحب والفرح.</p>
+      </div>
+    </section>
+
+    <section id="letter" class="section letter-section">
+      <p class="eyebrow">A letter for Jana</p>
+      <h2>رسالة من قلبي ليكي يا جنا ❤️</h2>
+      <div class="letter-stage">
+        <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Open love letter">
+          <div class="envelope-back"></div>
+          <article id="loveLetter" class="love-letter">
+            <p class="letter-kicker">إلى جنا، أجمل هدية في حياتي ❤️</p>
+            <div id="loveLetterText"></div>
+            <p class="signature">بكل الحب، ليكي يا جنا ❤️</p>
+          </article>
+          <div class="envelope-front"></div>
+          <div class="wax-seal">♥</div>
+        </div>
+      </div>
+      <div class="button-row">
+        <button id="openLetter" class="primary-button" type="button">افتحي رسالتك 💌</button>
+        <button id="showFullLetter" class="text-button" type="button">اعرضي الرسالة كاملة</button>
+        <button id="replayLetter" class="text-button" type="button">اعيدي الحركة</button>
+      </div>
+    </section>
+
+    <section id="bouquet" class="section bouquet-section">
+      <p class="eyebrow">A bouquet made of numbers</p>
+      <h2>بوكيه ورد لجنا 🌷</h2>
+      <p class="subtitle">لو كنت أقدر أجمع كل ورد الدنيا، كنت هعملك منه بوكيه يليق بجمال قلبك.</p>
+      <canvas id="bouquetCanvas" class="bouquet-canvas" aria-label="Numerical flower bouquet for Jana"></canvas>
+      <p class="subtitle">كل وردة هنا ليها أمنية ليكي، وكل رقم فيها بيقولك إنك غالية عندي ❤️</p>
+      <button id="replayBouquet" class="primary-button" type="button">خلي الورد يزهر تاني 🌸</button>
+    </section>
+
+    <section id="tree" class="section tree-section">
+      <p class="eyebrow">Christmas wishes</p>
+      <h2>شجرة أمنيات جنا 🎄</h2>
+      <p class="subtitle">كل نجمة وكل قلب على الشجرة شايلين أمنية ليكي.</p>
+      <div id="christmasTree" class="christmas-tree" aria-label="Interactive Christmas tree">
+        <div class="tree-star">★</div>
+        <div class="tree-layers"><span></span><span></span><span></span></div>
+      </div>
+      <div id="ornamentMessage" class="ornament-message" aria-live="polite"></div>
+      <div class="button-row">
+        <button id="wishStar" class="text-button" type="button">افتحي نجمة الأمنيات ⭐</button>
+        <button id="openWish" class="primary-button" type="button">افتحي أمنية جديدة ⭐</button>
+      </div>
+      <div id="wishCount" class="wish-count">فتحتي ٠ من ٢٤ أمنية ✨</div>
+    </section>
+
+    <section id="engineering" class="section engineering-section">
+      <p class="eyebrow">JANA — FUTURE ENGINEER</p>
+      <h2>إلى المهندسة جنا المستقبلية ❤️🏗️</h2>
+      <p class="subtitle">حلمك جميل، وأنا مؤمن بيكي وبكل خطوة بتاخديها.</p>
+      <div class="engineering-grid">
+        <div class="blueprint">
+          <div class="blueprint-plan"><span class="plan-line one"></span><span class="plan-line two"></span><span class="plan-line three"></span><span class="plan-heart">♥</span></div>
+        </div>
+        <article class="engineering-message">
+          <p>يا جنا، أنا عارف إن من أحلامك إنك تبقي مهندسة، ونفسي أشوفك وإنتِ بتحققي حلمك خطوة بخطوة.</p>
+          <p>نفسي ييجي اليوم اللي أشوفك فيه بعد كل تعبك ومجهودك، وإنتِ ماسكة شهادتك وفرحانة بنفسك، وأقولك من قلبي إنك تستاهلي كل النجاح اللي وصلتي له.</p>
+          <p>أنا فخور بيكي وبأحلامك، وفخور بكل مرة بتحاولي فيها حتى لو الطريق كان صعب.</p>
+          <p>يا رب السنة الجديدة تقربك من حلمك، وتفتحلك أبواب النجاح، وتديكي القوة والثقة عشان تكملي الطريق اللي بتحبيه.</p>
+          <p>وإن شاء الله في يوم أقولك يا بشمهندسة جنا، وأكون أسعد واحد بنجاحك. بحبك وبحب أحلامك ❤️</p>
+        </article>
+      </div>
+      <button id="openCertificate" class="primary-button" type="button">افتحي أمنيتك للمستقبل ⭐</button>
+      <div id="certificate" class="certificate" aria-live="polite">
+        <p class="certificate-kicker">JANA — FUTURE ENGINEER</p>
+        <h3>المهندسة جنا المستقبلية</h3>
+        <p>تذكار رمزي لحلم جميل يستحق الاحتفال</p>
+        <p>إلى جنا، صاحبة الحلم الكبير والقلب الجميل، أتمنى لكِ مستقبلًا مليان نجاح وإبداع وإنجازات.</p>
+        <div class="certificate-seal">بكل فخر ❤️</div>
+      </div>
+      <div id="certificateReveal" class="certificate-reveal"></div>
+    </section>
+
+    <section id="reasons" class="section reasons-section">
+      <p class="eyebrow">Little things, big feelings</p>
+      <h2>حاجات بحبها فيكي يا جنا ❤️</h2>
+      <p class="subtitle">مهما كتبت، هيفضل في تفاصيل حلوة فيكي تستاهل كلام أكتر.</p>
+      <div id="reasonCards" class="reason-cards"></div>
+      <button id="openReason" class="primary-button" type="button">افتحي قلب جديد ❤️</button>
+    </section>
+
+    <section id="memories" class="section memories-section">
+      <p class="eyebrow">Our Memories 📸</p>
+      <h2>صور للقمر سنة 2026</h2>
+      <p class="subtitle">كل صورة هنا حكاية، وكل حكاية ليها مكان في قلبي.</p>
+      <div id="gallery" class="gallery"></div>
+      <p class="subtitle">وإن شاء الله السنة الجديدة تملى الألبوم ده بذكريات أحلى ❤️</p>
+    </section>
+
+    <section id="wishes" class="section wishes-section">
+      <p class="eyebrow">New Year wishes</p>
+      <h2>أمنياتي ليكي في السنة الجديدة</h2>
+      <div class="wish-orbit" id="wishOrbit" aria-live="polite"><span>⭐</span></div>
+      <p id="wishText" class="wish-text">اختاري أمنية وخلّي نجمة تفتحها ليكي.</p>
+      <button id="randomWish" class="primary-button" type="button">اختاري أمنية يا جنا ⭐</button>
+    </section>
+
+    <section id="heart" class="section heart-section">
+      <canvas id="heartCanvas" class="heart-canvas" aria-label="A glowing heart made of heart emojis for Jana"></canvas>
+      <div class="heart-copy">
+        <h2>Jana ❤️</h2>
+        <p>اسمك لوحده كفاية يخلّي قلبي يفرح.</p>
+        <p>لو قلبي كان ليه شكل، يمكن كان هيبقى على هيئة اسمك.</p>
+        <button id="pulseHeart" class="text-button" type="button">دقّة قلب ليكي 💖</button>
+        <p id="hiddenHeartMessage" class="hidden-heart-message"></p>
+      </div>
+    </section>
+
+    <section id="heartGame" class="section heart-game-section">
+      <p class="eyebrow">A little Christmas game 🎄</p>
+      <h2>Heart Collector Challenge ❤️🎮</h2>
+      <p class="subtitle">اجمعي القلوب الوردية والذهبية وافتحي مفاجأتك يا جنا!</p>
+      <div class="collector-hud">
+        <p class="collector-score">Score <strong id="heartGameScore" aria-live="polite">0</strong> <span>/ <span id="heartGameTarget">20</span></span></p>
+        <div id="heartGameProgress" class="collector-progress" role="progressbar" aria-label="Game progress" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0">
+          <span id="heartGameProgressFill"></span>
+        </div>
+      </div>
+      <p id="heartGameInstructions" class="collector-instructions">القلوب الوردية بنقطة، والذهبية بثلاث نقاط. اضغطي أو المسِي القلب لجمعه!</p>
+      <div id="heartGameArea" class="heart-game-area" aria-label="Heart collection game area"></div>
+      <p id="heartGameStatus" class="collector-status" role="status">اضغطي ابدئي اللعب عشان تبدأ التحدي.</p>
+      <div class="button-row collector-controls">
+        <button id="startHeartGame" class="primary-button" type="button">ابدئي اللعب ❤️</button>
+        <button id="replayHeartGame" class="primary-button" type="button" hidden>العبي تاني 🎮</button>
+        <button id="toggleHeartGameSound" class="text-button" type="button" aria-pressed="true">الصوت: تشغيل 🔊</button>
+      </div>
+      <article id="heartGameWin" class="collector-win" aria-live="polite" hidden>
+        <h3>Congratulations, Jana! You collected all the hearts ❤️</h3>
+        <div class="collector-envelope" aria-hidden="true">
+          <div class="collector-envelope-flap"></div>
+          <div class="collector-envelope-body"></div>
+          <div class="collector-gift-note"><p id="heartGameSecret"></p></div>
+          <span class="collector-envelope-seal">♥</span>
+        </div>
+      </article>
+    </section>
+
+    <section id="surprise" class="section surprise-section">
+      <p class="eyebrow">One last little gift</p>
+      <h2>لسه في مفاجأة صغيرة ليكي يا جنا</h2>
+      <button id="openSurprise" class="primary-button" type="button">مفاجأة أخيرة ❤️</button>
+      <article id="surpriseContent" class="surprise-content" aria-live="polite">
+        <h3>يا جنا،</h3>
+        <p>لو كان لكل سنة حكاية، فإنتِ أجمل جزء في حكايتي.</p>
+        <p>لو كان للكريسماس هدية، فأنا شايف إن أجمل هدية هي وجودك في حياتي.</p>
+        <p>نفسي أشوفك مهندسة ناجحة، وأشوف عينيكي بتلمع من الفرحة وإنتِ بتحققي اللي حلمتي بيه.</p>
+        <p>كل سنة وإنتِ طيبة يا حبيبتي. كل سنة وإنتِ نور أيامي. كل سنة وإنتِ أقرب لقلبي.</p>
+        <p class="final-english">Merry Christmas &amp; Happy New Year, my Jana 🎄✨</p>
+        <div class="button-row">
+          <button id="replaySurprise" class="text-button" type="button">عيشي المفاجأة من الأول 💌</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="finale" class="section finale-section">
+      <canvas id="finaleCanvas" aria-hidden="true"></canvas>
+      <div class="finale-copy">
+        <p class="eyebrow">Jana ❤️</p>
+        <h2 id="finaleLine">كل سنة وإنتِ في حياتي.</h2>
+        <h3>Merry Christmas &amp; Happy New Year</h3>
+        <p>To Jana, with love ❤️</p>
+        <div class="button-row">
+          <button id="replayFinale" class="primary-button" type="button">أعيدي المفاجأة ✨</button>
+          <button id="backToStart" class="text-button" type="button">ارجعي لأول الحكاية 💌</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Made with love for Jana ❤️</p>
+      <p>اتعملت ليكي يا جنا، بكل الحب</p>
+      <button id="loveNote" class="text-button" type="button">كلمة حلوة ليكي ❤️</button>
+      <p id="loveNoteText" aria-live="polite"></p>
+      <div class="footer-controls">
+        <button id="snowToggle" class="control-button" type="button" aria-pressed="true">الثلج ❄️</button>
+        <button id="heartsToggle" class="control-button" type="button" aria-pressed="true">القلوب ❤️</button>
+      </div>
+    </footer>
+  </div>
+
+  <aside id="musicPlayer" class="music-player" aria-label="Music player" tabindex="-1" hidden>
+    <div class="music-player-heading">
+      <p id="musicTitle">Snowman <span>🎶</span></p>
+      <button id="hideMusicPlayer" type="button" aria-label="Hide music player" title="Hide music player">×</button>
+    </div>
+    <iframe id="musicEmbed" title="Snowman audio player" loading="eager" allow="autoplay" data-audiocom-embed></iframe>
+    <p id="musicStatus" aria-live="polite">الموسيقى هتبدأ مع فتح الهدية.</p>
+    <a id="musicSourceLink" href="https://audio.com/request-1" target="_blank" rel="noopener noreferrer">فتح صفحة الصوت على Audio.com</a>
+  </aside>
+  <button id="showMusicPlayer" class="music-player-toggle" type="button" aria-label="Show music controls" title="Show music controls" hidden>♫</button>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <button id="modalClose" class="modal-close" type="button" aria-label="Close">×</button>
+    <button id="modalPrev" class="modal-nav prev" type="button" aria-label="Previous image">‹</button>
+    <div id="modalContent" class="modal-content"></div>
+    <button id="modalNext" class="modal-nav next" type="button" aria-label="Next image">›</button>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="https://audio.com/embed.js" async></script>
+</body>
+</html>
